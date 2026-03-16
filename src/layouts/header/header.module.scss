@@ -1,0 +1,69 @@
+@use '../../assets/styles/variables' as *;
+@use '../../assets/styles/mixins' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: $header-height;
+  background-color: $color-white;
+
+  &__wrapper {
+    @include flex-center-between(space-between);
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.logo {
+  cursor: pointer;
+
+  img {
+    height: 50px;
+    display: block;
+    margin: 40px 0;
+  }
+}
+
+.search-form {
+  position: relative;
+  width: 100%;
+  max-width: 453px;
+  margin-left: auto;
+  align-self: flex-end;
+  margin-bottom: -20px;
+
+  &__input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+
+    font-family: $font-family-secondary;
+    @include size-weight-spacing($font-size-lg, $font-weight-regular);
+
+    border: 1px solid $color-border;
+    border-radius: 25px;
+
+    outline: none;
+    transition: border-color 0.2s;
+    color: $color-text-main;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-muted;
+    pointer-events: none;
+  }
+}

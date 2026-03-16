@@ -1,0 +1,110 @@
+@use '../../assets/styles/variables' as *;
+@use '../../assets/styles/mixins' as *;
+
+.catalog-toolbar {
+    @include flex-center-between(space-between);
+    @include size-weight-spacing ($font-size-md, $font-weight-medium);
+    width: 100%;
+    height: 60px;
+    margin-top: 42px;
+
+    &__total {
+        font-size: 16px;
+        color: $color-text-gray;
+    }
+
+    &__sorting {
+        position: relative;
+    }
+
+    &__sort-btn {
+        position: relative;
+        @include flex-center-gap (8px);
+        color: $color-text-main;
+        cursor: pointer;
+        padding: 13px 30px 10px 10px;
+        transition: color 0.2s;
+
+        &::before {
+          @include icon-pseudo(16px, 16px, '../../assets/icons/arrow-toolbar.svg');
+          left: -20px;
+        }
+
+        &::after {
+          @include icon-pseudo(9px, 6px, '../../assets/icons/arrow-toolbar-down.svg');
+          right: 0;
+          transition: transform 0.3s ease;
+        }
+
+        &--active {
+          &::after {
+            transform: rotate(180deg); // Повертаємо стрілку догори
+          }
+        }
+
+        &:hover {
+          color: $color-primary;
+        }
+    }
+}
+
+.sort-dropdown {
+    &__menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 5px;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        min-width: 200px;
+        z-index: 1000;
+    }
+
+    &__item {
+        display: block;
+        width: 100%;
+        padding: 10px 16px;
+        text-align: left;
+        background: none;
+        border: none;
+        font-size: 14px;
+        color: #333;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+                background-color: #f8f9fa;
+        }
+
+        &--active {
+            background-color: #007bff;
+            color: #fff;
+
+            &:hover {
+                background-color: #0056b3;
+            }
+        }
+    }
+
+    &__overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 999;
+    }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 768px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
+}

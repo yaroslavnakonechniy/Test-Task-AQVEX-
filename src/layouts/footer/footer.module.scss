@@ -1,0 +1,49 @@
+@use '../../assets/styles/variables' as *;
+@use '../../assets/styles/mixins' as *;
+
+.footer {
+  background-color: #fff;
+  padding: 40px 0;
+  margin-top: auto;
+
+  &__wrapper {
+    @include flex-center-between(space-between);
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  &__left {
+    @include flex-center-gap (30px);
+  }
+
+  &__logos {
+    @include flex-center-gap (12px);
+
+    img {
+      height: 32px;
+      display: block;
+    }
+  }
+
+  &__copyright {
+    @include size-weight-spacing($font-size-sm, $font-weight-regular);
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+
+  &__payments {
+    @include flex-center-gap (24px);
+
+    img {
+      height: 24px;
+      width: auto;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+      
+      &:hover {
+        opacity: 1;
+        filter: none;
+      }
+    }
+  }
+}

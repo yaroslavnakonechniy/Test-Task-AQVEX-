@@ -1,0 +1,17 @@
+@use './variables' as *;
+@use './typography';
+
+body {
+  font-family: $font-family-primary;            // Main site font
+  font-size: $font-size-lg;           // Base font size
+  font-weight: $font-weight-medium;               // Medium weight
+  line-height: $lineHeight;       // Default line height
+  letter-spacing: $letterSpacing; // Consistent letter spacing
+  background-color: $color-white;
+}
+
+.container {
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 20px;
+}

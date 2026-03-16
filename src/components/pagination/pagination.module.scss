@@ -1,0 +1,61 @@
+@use '../../assets/styles/variables' as *;
+@use '../../assets/styles/mixins' as *;
+
+.pagination {
+  @include flex-center-between(center);
+  gap: 8px;
+  margin: 50px 0;
+  font-family: inherit;
+
+  &__item, &__arrow {
+    @include flex-center-between(center);
+    @include size-weight-spacing($font-size-md, $font-weight-medium);
+    @include button-content (1px solid transparent, 12px, none, 0);
+    width: 40px;
+    height: 40px;
+    color: $color-text;
+    transition: all 0.2s ease;
+    
+    &:hover:not(.is-active) {
+      color: $color-active;
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      
+      &:hover {
+        color: $color-text;
+      }
+    }
+  }
+  
+  &__items {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__item {
+    &--active {
+        color: $color-active;
+        border: 1px solid $color-active; 
+    }
+  }
+  
+  &__dots {
+    @include flex-center-between(center);
+    min-width: 40px;
+    height: 40px;
+    color: #666;
+    user-select: none;
+  }
+  
+  &__arrow {
+    font-size: 18px;
+    color: $color-text;
+    
+    &:hover:not(:disabled) {
+      color: $color-active;
+    }
+  }
+}

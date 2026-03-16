@@ -1,0 +1,43 @@
+@use './variables' as *;
+
+@mixin icon-pseudo($width, $height, $url) {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: $width;
+  height: $height;
+  background: url($url) no-repeat center;
+  background-size: contain;
+}
+
+@mixin flex-center-between ($justify-content) {
+    display: flex;
+    justify-content: $justify-content;
+    align-items: center;
+}
+
+@mixin flex-center-gap ($gap) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+@mixin size-weight-spacing ($font-size, $font-weight) {
+  font-size: $font-size;
+  font-weight: $font-weight;
+  letter-spacing: $letterSpacing;
+}
+
+@mixin text-decoration ($text-decoration, $text-decoration-color) {
+  text-decoration: $text-decoration;
+  text-decoration-color: $text-decoration-color;
+}
+
+@mixin button-content ($border, $border-radius, $background, $padding) {
+  border: $border;
+  border-radius: $border-radius;
+  background: $background;
+  padding: $padding;
+  cursor: pointer;
+}
